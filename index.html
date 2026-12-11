@@ -9,27 +9,32 @@
   :root { --bg:#071526; --card:#0b1f3a; --card2:#122b4d; --cyan:#00b4d8; --green:#10b981; --red:#ef4444; --text:#f4f7fa; --muted:#94a3b8; }
   * { box-sizing:border-box; font-family:'Segoe UI',system-ui,sans-serif; }
   body { margin:0; background:var(--bg); color:var(--text); }
-  header { background:#050f1c; border-bottom:3px solid var(--cyan); padding:16px 28px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; }
+  header { background:#050f1c; border-bottom:3px solid var(--cyan); padding:14px 28px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; }
   header h1 { margin:0; font-size:20px; }
   header p { margin:4px 0 0; font-size:13px; color:var(--muted); }
   .badge { background:rgba(0,180,216,0.16); color:var(--cyan); border:1px solid var(--cyan); padding:6px 12px; border-radius:999px; font-size:12px; font-weight:700; }
-  .container { max-width:1280px; margin:20px auto; padding:0 20px; }
-  .help-box { background:rgba(0,180,216,0.1); border:1px solid rgba(0,180,216,0.35); border-radius:10px; padding:12px; font-size:13px; color:#cbd5e1; margin-bottom:14px; }
-  .kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:16px; }
+  .container { max-width:1280px; margin:18px auto; padding:0 20px; }
+  .story-bar { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:14px; }
+  @media (max-width:850px){ .story-bar{grid-template-columns:1fr 1fr;} }
+  .step-box { background:var(--card); border:1px solid #1e3a5f; border-top:3px solid var(--cyan); border-radius:10px; padding:10px 12px; font-size:12.5px; line-height:1.45; color:#e2e8f0; }
+  .kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:14px; }
   @media (max-width:760px){ .kpis{grid-template-columns:repeat(2,1fr);} }
-  .kpi { background:var(--card2); border-radius:12px; padding:14px; border-left:4px solid var(--cyan); }
-  .kpi .val { font-size:23px; font-weight:800; }
-  .kpi .lbl { font-size:12px; color:var(--muted); margin-top:4px; }
-  .grid-2 { display:grid; grid-template-columns:1fr 1.45fr; gap:18px; }
+  .kpi { background:var(--card2); border-radius:12px; padding:12px 14px; border-left:4px solid var(--cyan); }
+  .kpi .val { font-size:22px; font-weight:800; }
+  .kpi .lbl { font-size:12px; color:var(--muted); margin-top:3px; }
+  .grid-2 { display:grid; grid-template-columns:1fr 1.45fr; gap:16px; }
   @media (max-width:900px){ .grid-2{grid-template-columns:1fr;} }
-  .card { background:var(--card); border:1px solid #1e3a5f; border-radius:14px; padding:18px; }
-  .card h2 { margin:0 0 10px; font-size:17px; color:var(--cyan); }
-  label { display:block; font-size:13px; color:var(--muted); margin:8px 0 4px; }
-  input { background:#071526; color:var(--text); border:1px solid #1e3a5f; border-radius:8px; padding:8px 10px; width:100%; font-size:13px; }
-  .btn { background:var(--cyan); color:#050f1c; border:none; padding:10px 16px; border-radius:8px; font-weight:700; cursor:pointer; font-size:13px; }
+  .card { background:var(--card); border:1px solid #1e3a5f; border-radius:14px; padding:16px; }
+  .card h2 { margin:0 0 10px; font-size:16px; color:var(--cyan); }
+  .presets { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px; }
+  .pbtn { background:var(--card2); color:var(--text); border:1px solid #2b4c7e; padding:6px 10px; border-radius:8px; cursor:pointer; font-size:12px; font-weight:600; }
+  .pbtn.active { background:var(--cyan); color:#050f1c; border-color:var(--cyan); }
+  label { display:block; font-size:12.5px; color:var(--muted); margin:7px 0 3px; }
+  input { background:#071526; color:var(--text); border:1px solid #1e3a5f; border-radius:8px; padding:7px 10px; width:100%; font-size:13px; }
+  .btn { background:var(--cyan); color:#050f1c; border:none; padding:10px 14px; border-radius:8px; font-weight:700; cursor:pointer; font-size:13px; }
   .btn-sec { background:var(--card2); color:var(--text); border:1px solid #3b5984; padding:9px 14px; border-radius:8px; font-weight:600; cursor:pointer; font-size:13px; }
-  table { width:100%; border-collapse:collapse; margin-top:10px; font-size:12.5px; }
-  th, td { padding:7px 9px; border-bottom:1px solid #1e3a5f; text-align:left; }
+  table { width:100%; border-collapse:collapse; margin-top:8px; font-size:12px; }
+  th, td { padding:6px 8px; border-bottom:1px solid #1e3a5f; text-align:left; }
   th { color:var(--cyan); background:#071526; }
   .tag-err { background:rgba(239,68,68,0.2); color:#fca5a5; padding:2px 7px; border-radius:6px; font-weight:700; font-size:11px; }
 </style>
@@ -40,47 +45,61 @@
     <h1>IoT və Big Data: Real-Vaxt Sensor Axını və Anomaliya Paneli</h1>
     <p>ADNSU • Qrup: 685.23 • Tələbə: Yusif Məmişov • Fənn: Əşyaların İnterneti (IoT)</p>
   </div>
-  <span class="badge">10,000+ Virtual Sensor • Python Engine</span>
+  <span class="badge">Addım-Addım IoT Pipeline</span>
 </header>
 
 <div class="container">
-  <div class="help-box">
-    <b>Bu sistem nə edir?</b> Minlərlə sənaye IoT sensorundan gələn temperatur və təzyiq axınını qəbul edir, Z-score və kritik həddlərlə anomaliyaları tapır, Parquet vs CSV sıxılma qənaətini hesablayır.
-  </div>
+  <div class="story-bar" id="story-bar"></div>
+
   <div class="kpis">
     <div class="kpi"><div class="val" id="k-rows">-</div><div class="lbl">Emal Edilən Məlumat Sətri</div></div>
     <div class="kpi" style="border-color:var(--red)"><div class="val" id="k-anom">-</div><div class="lbl">Tapılan Anomaliya</div></div>
     <div class="kpi" style="border-color:var(--green)"><div class="val" id="k-save">-</div><div class="lbl">Parquet Yaddaş Qənaəti</div></div>
     <div class="kpi" style="border-color:#f59e0b"><div class="val" id="k-sz">-</div><div class="lbl">CSV vs Parquet Həcmi</div></div>
   </div>
+
   <div class="grid-2">
     <div class="card">
-      <h2>Sensor Axını Parametrləri</h2>
+      <h2>Addım 1: Ssenari və Giriş Parametrləri</h2>
+      <div class="presets">
+        <button class="pbtn" onclick="setScenario('normal', 10000, this)">Normal Zavod İşi</button>
+        <button class="pbtn active" onclick="setScenario('accident', 10000, this)">Qızma Qəzası Ssenarisi</button>
+        <button class="pbtn" onclick="setScenario('scale', 20000, this)">20,000 Sensor Yükü</button>
+      </div>
       <label>Aktiv Sensor Sayı: <b id="s-lbl">10000</b></label>
       <input type="range" id="sensors" min="1000" max="25000" step="1000" value="10000" oninput="document.getElementById('s-lbl').innerText=this.value">
-      <label>Kritik Temperatur Həddi (°C)</label>
-      <input type="number" id="temp-lim" value="85" step="1">
-      <label>Kritik Təzyiq Həddi (Bar)</label>
-      <input type="number" id="press-lim" value="6.5" step="0.2">
-      <label>Z-Score Anomaliya Həddi</label>
-      <input type="number" id="z-lim" value="3.0" step="0.2">
-      <div style="display:flex;gap:10px;margin-top:14px">
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">
+        <div><label>Temp Həddi (°C)</label><input type="number" id="temp-lim" value="85"></div>
+        <div><label>Təzyiq (Bar)</label><input type="number" id="press-lim" value="6.5" step="0.2"></div>
+        <div><label>Z-Score</label><input type="number" id="z-lim" value="3.0" step="0.2"></div>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:12px">
         <button class="btn" style="flex:1" onclick="runSim()">Axını Emal Et</button>
         <button class="btn-sec" onclick="exportCSV()">CSV İxrac</button>
       </div>
-      <h2 style="margin-top:16px">Son Aşkarlanan Anomaliyalar</h2>
-      <table id="anom-tbl"><thead><tr><th>Sensor</th><th>Temp (°C)</th><th>Təzyiq</th><th>Z-Score</th></tr></thead><tbody></tbody></table>
+      <h2 style="margin-top:14px">Kritik Sensorlar Siyahısı</h2>
+      <table id="anom-tbl"><thead><tr><th>Sensor</th><th>Temp</th><th>Təzyiq</th><th>Z-Score</th></tr></thead><tbody></tbody></table>
     </div>
     <div class="card">
       <h2>Temperatur Paylanması və Anomaliya Zonasının Təhlili</h2>
-      <div id="iot-chart" style="height:410px"></div>
+      <div id="iot-chart" style="height:390px"></div>
     </div>
   </div>
 </div>
 
 <script>
+let curScenario = 'accident';
+function setScenario(sc, cnt, btn) {
+  curScenario = sc;
+  document.querySelectorAll('.pbtn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('sensors').value = cnt;
+  document.getElementById('s-lbl').innerText = cnt;
+  runSim();
+}
 async function runSim() {
   const payload = {
+    scenario: curScenario,
     sensors: +document.getElementById('sensors').value,
     temp_limit: +document.getElementById('temp-lim').value,
     pressure_limit: +document.getElementById('press-lim').value,
@@ -90,14 +109,16 @@ async function runSim() {
     method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload)
   }).then(r=>r.json());
 
+  document.getElementById('story-bar').innerHTML = res.story_steps.map(s=>`<div class="step-box">${s}</div>`).join('');
   document.getElementById('k-rows').innerText = res.total_rows.toLocaleString();
   document.getElementById('k-anom').innerText = `${res.anom_count} (${res.anom_pct}%)`;
   document.getElementById('k-save').innerText = res.savings_pct + '%';
   document.getElementById('k-sz').innerText = `${res.csv_mb} MB → ${res.parquet_mb} MB`;
 
-  document.querySelector('#anom-tbl tbody').innerHTML = res.top_anomalies.slice(0,6).map(a=>
-    `<tr><td><b>${a.sensor_id}</b></td><td><span class="tag-err">${a.temp} °C</span></td><td>${a.pressure} bar</td><td>${a.z_score}</td></tr>`
-  ).join('');
+  const tbody = document.querySelector('#anom-tbl tbody');
+  tbody.innerHTML = res.top_anomalies.length
+    ? res.top_anomalies.slice(0,5).map(a=>`<tr><td><b>${a.sensor_id}</b></td><td><span class="tag-err">${a.temp} °C</span></td><td>${a.pressure} bar</td><td>${a.z_score}</td></tr>`).join('')
+    : '<tr><td colspan="4" style="color:#10b981;font-weight:700">Heç bir anomaliya tapılmadı — sistem normal işləyir.</td></tr>';
 
   const colors = res.hist_x.map(x => x >= res.temp_limit ? '#ef4444' : '#00b4d8');
   Plotly.newPlot('iot-chart', [{
@@ -109,7 +130,6 @@ async function runSim() {
     margin:{t:42, l:50, r:15, b:45}
   }, {responsive:true});
 }
-
 async function exportCSV() {
   const payload = { sensors:+document.getElementById('sensors').value, temp_limit:+document.getElementById('temp-lim').value };
   const resp = await fetch('/api/export.csv', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload)});
